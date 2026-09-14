@@ -1,42 +1,19 @@
 vim.o.hlsearch = true -- Set highlight on search
 vim.wo.number = true -- Make line numbers default
 vim.o.mouse = "a" -- Enable mouse mode
--- vim.g.clipboard = {
--- 	name = "win32yank-wsl",
--- 	copy = {
--- 		["+"] = "win32yank.exe -i --crlf",
--- 		["*"] = "win32yank.exe -i --crlf",
--- 	},
--- 	paste = {
--- 		["+"] = "win32yank.exe -o --lf",
--- 		["*"] = "win32yank.exe -o --lf",
--- 	},
--- 	cache_enabled = false,
--- }
--- vim.g.clipboard = {
--- 	name = "OSC 52",
--- 	copy = {
--- 		["+"] = require("vim.ui.clipboard.osc52").copy("+"),
--- 		["*"] = require("vim.ui.clipboard.osc52").copy("*"),
--- 	},
--- 	paste = {
--- 		["+"] = require("vim.ui.clipboard.osc52").paste("+"),
--- 		["*"] = require("vim.ui.clipboard.osc52").paste("*"),
--- 	},
--- }
--- vim.g.clipboard = {
--- 	name = "WslClipboard",
--- 	copy = {
--- 		["+"] = "clip.exe",
--- 		["*"] = "clip.exe",
--- 	},
--- 	paste = {
--- 		["+"] = "powershell.exe -NoProfile -Command Get-Clipboard",
--- 		["*"] = "powershell.exe -NoProfile -Command Get-Clipboard",
--- 	},
--- 	cache_enabled = 0,
--- }
 vim.o.clipboard = "unnamedplus" -- Sync clipboard between OS and Neovim.
+vim.g.clipboard = {
+	name = "wl-clipboard",
+	copy = {
+		["+"] = "wl-copy",
+		["*"] = "wl-copy",
+	},
+	paste = {
+		["+"] = "wl-paste --no-newline",
+		["*"] = "wl-paste --no-newline",
+	},
+	cache_enabled = 1,
+}
 vim.o.breakindent = true -- Enable break indent
 vim.o.undofile = true -- Save undo history
 vim.o.ignorecase = true -- Case-insensitive searching UNLESS \C or capital in search

@@ -1,11 +1,11 @@
 local wezterm = require("wezterm")
 
-local mux = wezterm.mux
-
-wezterm.on("gui-startup", function(cmd)
-	local tab, pane, window = mux.spawn_window(cmd or {})
-	window:gui_window():maximize()
-end)
+-- local mux = wezterm.mux
+--
+-- wezterm.on("gui-startup", function(cmd)
+-- 	local tab, pane, window = mux.spawn_window(cmd or {})
+-- 	window:gui_window():maximize()
+-- end)
 
 local config = {}
 
@@ -17,7 +17,7 @@ end
 -- Window
 -- ============================================================
 
-config.default_cwd = "~"
+-- config.default_cwd = "~"
 
 config.window_close_confirmation = "NeverPrompt"
 config.automatically_reload_config = true
