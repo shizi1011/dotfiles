@@ -12,6 +12,7 @@ return {
 		-- Useful status updates for LSP.
 		{ "j-hui/fidget.nvim", opts = {} },
 	},
+	lazy = false,
 	config = function()
 		vim.api.nvim_create_autocmd("LspAttach", {
 			group = vim.api.nvim_create_augroup("kickstart-lsp-attach", { clear = true }),
@@ -193,6 +194,9 @@ return {
 				cmd = {
 					"clangd",
 					"--background-index",
+					-- "--background-index-priority=normal", -- Options: low, normal. Normal indexes faster.
+					-- "--all-commit-ids", -- Parse all files
+					-- "-j=6", -- Number of async workers (adjust to your CPU cores)
 					"--clang-tidy",
 					-- Tells clangd to generate inlay hints
 					"--inlay-hints",
@@ -258,7 +262,7 @@ return {
 				"bash-language-server",
 				"clangd",
 				"lua-language-server",
-				-- "rust-analyzer",
+				"rust-analyzer",
 				"pyrefly",
 				"stylua",
 			},

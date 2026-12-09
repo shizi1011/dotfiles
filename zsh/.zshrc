@@ -80,6 +80,3 @@ source "$ZDOTDIR/prompt.zsh"
 
 
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=#757D63"
-
-unset DISPLAY
-unset WAYLAND_DISPLAY

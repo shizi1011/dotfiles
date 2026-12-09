@@ -1,12 +1,5 @@
 local wezterm = require("wezterm")
 
--- local mux = wezterm.mux
---
--- wezterm.on("gui-startup", function(cmd)
--- 	local tab, pane, window = mux.spawn_window(cmd or {})
--- 	window:gui_window():maximize()
--- end)
-
 local config = {}
 
 if wezterm.config_builder then
@@ -27,9 +20,9 @@ config.window_decorations = "NONE"
 config.adjust_window_size_when_changing_font_size = false
 
 config.window_padding = {
-	left = 5,
+	left = 0,
 	right = 0,
-	top = 2,
+	top = 0,
 	bottom = 0,
 }
 
@@ -37,43 +30,7 @@ config.window_padding = {
 -- Font
 -- ============================================================
 
-config.font_size = 12
-
--- Check the active screen name and alter font size
--- 2. Dynamically adjust font size when the window assigns to a screen
--- wezterm.on("update-status", function(window, pane)
-wezterm.on("window-resized", function(window, pane)
-	-- Safely ensure the GUI subsystem is fully attached
-	if wezterm.gui then
-		local screens = wezterm.gui.screens()
-		if screens and screens.active then
-			local active_screen = screens.active
-
-			-- Print the display details safely to the Debug Overlay logs
-			wezterm.log_info(
-				"Active screen details -> Name: "
-					.. tostring(active_screen.name)
-					.. " | Width: "
-					.. tostring(active_screen.width)
-			)
-
-			-- Prepare a configuration override block
-			local overrides = window:get_config_overrides() or {}
-
-			-- 3. Set rules using either the compositor name or the screen pixel width
-			if active_screen.name == "DP-1" then
-				overrides.font_size = 12.0
-			elseif active_screen.name == "HDMI-A-1" then
-				overrides.font_size = 10.0
-			else
-				overrides.font_size = 12.0 -- Fallback size
-			end
-
-			-- Apply changes immediately without restarting
-			window:set_config_overrides(overrides)
-		end
-	end
-end)
+config.font_size = 10
 
 config.font = wezterm.font({
 	family = "JetBrainsMono Nerd Font",

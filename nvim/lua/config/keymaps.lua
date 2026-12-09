@@ -26,6 +26,9 @@ vim.keymap.set("n", "<leader>sn", "<cmd>noautocmd w <CR>", opts)
 -- quit file
 vim.keymap.set("n", "<C-q>", "<cmd> q <CR>", opts)
 
+-- quit all file
+vim.keymap.set("n", "<C-a>", "<cmd> qa <CR>", opts)
+
 -- delete single character without copying into register
 vim.keymap.set("n", "x", '"_x', opts)
 
@@ -66,6 +69,8 @@ vim.keymap.set("n", "<C-j>", ":wincmd j<CR>", opts)
 vim.keymap.set("n", "<C-h>", ":wincmd h<CR>", opts)
 vim.keymap.set("n", "<C-l>", ":wincmd l<CR>", opts)
 
+-- vim.keymap.set("n", "<C-k>", ":vsplit #<CR>", { desc = "Reopen alternate buffer in vsplit" })
+
 -- Tabs
 vim.keymap.set("n", "<leader>to", ":tabnew<CR>", opts) -- open new tab
 vim.keymap.set("n", "<leader>tx", ":tabclose<CR>", opts) -- close current tab
@@ -96,6 +101,9 @@ vim.keymap.set("n", "<leader>j", "*``cgn", opts)
 -- Explicitly yank to system clipboard (highlighted and entire row)
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 vim.keymap.set("n", "<leader>Y", [["+Y]])
+
+-- Disable F1 key
+vim.keymap.set({ "n", "i", "v" }, "<F1>", "<Nop>", { noremap = true, silent = true })
 
 -- Oil
 -- vim.keymap.set("n", "-", "<cmd>Oil --float<CR>", { desc = "" })
